@@ -68,3 +68,6 @@ def task_toggle(request, pk):
         task.is_completed = not task.is_completed
         task.save()
     return redirect('task_list')
+
+def home(request):
+    return render(request, 'tasks/home.html')
