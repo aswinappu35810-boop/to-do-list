@@ -9,7 +9,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Task
 from .forms import TaskForm
-
+from django.contrib.auth.decorators import login_required
 
 # def task_list(request):
 #     if request.method == 'POST':
@@ -22,6 +22,7 @@ from .forms import TaskForm
 
 #     tasks = Task.objects.all()
 #     return render(request, 'tasks/task_list.html', {'tasks': tasks, 'form': form})
+@login_required
 def task_list(request):
     if request.method == 'POST':
         form = TaskForm(request.POST)
@@ -43,6 +44,7 @@ def task_list(request):
     })
 
 
+@login_required
 def task_edit(request, pk):
     task = get_object_or_404(Task, pk=pk)
     if request.method == 'POST':
@@ -54,7 +56,7 @@ def task_edit(request, pk):
         form = TaskForm(instance=task)
     return render(request, 'tasks/task_edit.html', {'form': form, 'task': task})
 
-
+@login_required
 def task_delete(request, pk):
     task = get_object_or_404(Task, pk=pk)
     if request.method == 'POST':
@@ -62,6 +64,7 @@ def task_delete(request, pk):
         return redirect('task_list')
     return render(request, 'tasks/task_delete.html', {'task': task})
 
+@login_required
 def task_toggle(request, pk):
     task = get_object_or_404(Task, pk=pk)
     if request.method == 'POST':
