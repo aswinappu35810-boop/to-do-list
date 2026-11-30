@@ -22,12 +22,34 @@ from django.contrib.auth.decorators import login_required
 
 #     tasks = Task.objects.all()
 #     return render(request, 'tasks/task_list.html', {'tasks': tasks, 'form': form})
+# @login_required
+# def task_list(request):
+#     if request.method == 'POST':
+#         form = TaskForm(request.POST)
+#         if form.is_valid():
+#             form.save()
+#             return redirect('task_list')
+#     else:
+#         form = TaskForm()
+
+#     tasks = Task.objects.all()
+#     done_count = tasks.filter(is_completed=True).count()
+#     pending_count = tasks.filter(is_completed=False).count()
+
+#     return render(request, 'tasks/task_list.html', {
+#         'tasks': tasks,
+#         'form': form,
+#         'done_count': done_count,
+#         'pending_count': pending_count,
+#     })
 @login_required
 def task_list(request):
     if request.method == 'POST':
         form = TaskForm(request.POST)
         if form.is_valid():
-            form.save()
+            task = form.save(commit=False)
+            task.owner = request.user
+            task.save()
             return redirect('task_list')
     else:
         form = TaskForm()
@@ -42,7 +64,6 @@ def task_list(request):
         'done_count': done_count,
         'pending_count': pending_count,
     })
-
 
 @login_required
 def task_edit(request, pk):
